@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESTORA — À propos</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ===== HERO À PROPOS ===== */
+    .apropos-hero {
+      background: linear-gradient(135deg, #0f1b0f 0%, #1a2e1a 60%, #0f1b0f 100%);
+      text-align: center;
+      padding: 80px 40px 60px;
+      border-bottom: 1px solid #2e7d32;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .apropos-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(46,125,50,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .apropos-hero .tag {
+      color: #a5d6a7;
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .apropos-hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #fff;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .apropos-hero h2 em {
+      color: #66bb6a;
+      font-style: italic;
+    }
+
+    .apropos-hero p {
+      color: #a5d6a7;
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* ===== CONTENEUR PRINCIPAL ===== */
+    .apropos-body {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 70px 30px 80px;
+    }
+
+    /* ===== SECTION GÉNÉRIQUE ===== */
+    .section-ap {
+      margin-bottom: 80px;
+    }
+
+    .section-ap .label {
+      color: #66bb6a;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-ap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: #fff;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .section-ap p {
+      color: #b0c4b0;
+      font-size: 0.97rem;
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
+
+    /* ===== CHIFFRES CLÉS ===== */
+    .chiffres {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin: 60px 0;
+    }
+
+    .chiffre-box {
+      background: #1a2e1a;
+      border: 1px solid #2e7d32;
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .chiffre-box:hover {
+      transform: translateY(-5px);
+      border-color: #66bb6a;
+      box-shadow: 0 10px 25px rgba(46,125,50,0.2);
+    }
+
+    .chiffre-box .nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: #66bb6a;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .chiffre-box .chiffre-label {
+      color: #a5d6a7;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      margin-top: 10px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #2e7d32, #66bb6a, #2e7d32);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 44px;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #66bb6a;
+      border: 3px solid #0f1b0f;
+      box-shadow: 0 0 0 2px #66bb6a;
+    }
+
+    .tl-annee {
+      font-size: 0.78rem;
+      color: #66bb6a;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tl-titre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .tl-texte {
+      color: #b0c4b0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ===== VALEURS ===== */
+    .valeurs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .valeur-card {
+      background: #1a2e1a;
+      border: 1px solid #2e7d32;
+      border-radius: 14px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .valeur-card:hover {
+      transform: translateY(-4px);
+      border-color: #66bb6a;
+    }
+
+    .valeur-card .icone {
+      font-size: 2rem;
+      color: #66bb6a;
+      margin-bottom: 14px;
+    }
+
+    .valeur-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .valeur-card p {
+      color: #a5d6a7;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* ===== ÉQUIPE ===== */
+    .equipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .equipe-card {
+      background: #1a2e1a;
+      border: 1px solid #2e7d32;
+      border-radius: 14px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .equipe-card:hover {
+      border-color: #66bb6a;
+      transform: translateY(-4px);
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.6rem;
+      color: #fff;
+      border: 3px solid #66bb6a;
+    }
+
+    .equipe-card h4 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .equipe-card .poste {
+      color: #66bb6a;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .equipe-card p {
+      color: #a5d6a7;
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    /* ===== CITATION ===== */
+    .citation-block {
+      background: linear-gradient(135deg, #1a2e1a, #0f1b0f);
+      border-left: 4px solid #66bb6a;
+      border-radius: 0 14px 14px 0;
+      padding: 30px 36px;
+      margin: 60px 0;
+    }
+
+    .citation-block blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .citation-block cite {
+      color: #66bb6a;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 1px solid #2e7d32;
+      margin: 60px 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .chiffres { grid-template-columns: repeat(2, 1fr); }
+      .valeurs-grid { grid-template-columns: 1fr; }
+      .equipe-grid { grid-template-columns: 1fr; }
+      .apropos-hero h2 { font-size: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .chiffres { grid-template-columns: repeat(2, 1fr); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-zone">
+        <img src="image/logo restaurant.jpeg" alt="Logo Restora" class="logo-img">
+        <div class="header-title">
+          <h1>RESTORA</h1>
+          <span>Cuisine & Saveurs</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+      <li><a href="reservation.html"><i class="fas fa-calendar-check"></i> Réservation</a></li>
+      <li><a href="apropos.html"><i class="fas fa-info-circle"></i> À propos</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="apropos-hero">
+    <p class="tag">Notre histoire</p>
+    <h2>Plus qu'un restaurant,<br>une <em>vocation</em></h2>
+    <p>Depuis notre création, Restora incarne une passion sincère pour la cuisine, le partage et l'excellence culinaire. Découvrez l'histoire de ceux qui mettent leur cœur dans chaque assiette.</p>
+  </section>
+
+  <div class="apropos-body">
+
+    <!-- CHIFFRES CLÉS -->
+    <div class="chiffres">
+      <div class="chiffre-box">
+        <div class="nombre">2014</div>
+        <div class="chiffre-label">Année de création</div>
+      </div>
+      <div class="chiffre-box">
+        <div class="nombre">10+</div>
+        <div class="chiffre-label">Années d'expérience</div>
+      </div>
+      <div class="chiffre-box">
+        <div class="nombre">5000+</div>
+        <div class="chiffre-label">Clients satisfaits</div>
+      </div>
+      <div class="chiffre-box">
+        <div class="nombre">80+</div>
+        <div class="chiffre-label">Plats au menu</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- NOTRE HISTOIRE -->
+    <div class="section-ap">
+      <p class="label">Les origines</p>
+      <h3>Une idée née d'une passion</h3>
+      <p>Restora a vu le jour en <strong style="color:#66bb6a;">2014</strong>, fondé par un jeune chef passionné avec un rêve simple : offrir une cuisine authentique, généreuse et accessible à tous. Dans un petit local de 30 couverts, tout a commencé avec une poignée de recettes familiales, des produits frais du marché local et une conviction profonde que bien manger est un droit, pas un privilège.</p>
+      <p>Les premiers mois furent exigeants. Sans grande publicité ni budget marketing, c'est le bouche-à-oreille et la qualité constante des plats qui ont bâti la réputation de Restora. Chaque client repartait avec le sourire — et revenait avec des amis.</p>
+    </div>
+
+    <!-- CITATION -->
+    <div class="citation-block">
+      <blockquote>
+        "Je n'ai jamais voulu ouvrir un restaurant ordinaire. Je voulais créer un endroit où chaque repas raconte une histoire, où chaque bouchée est un souvenir."
+      </blockquote>
+      <cite>— Le fondateur de Restora, 2014</cite>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="section-ap">
+      <p class="label">Notre parcours</p>
+      <h3>Une évolution pas à pas</h3>
+
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-annee">2014 — Les débuts</div>
+          <div class="tl-titre">Ouverture du premier établissement</div>
+          <p class="tl-texte">Restora ouvre ses portes dans un espace modeste de 30 places. Le menu, simple mais soigné, tourne autour de recettes maison. L'accueil chaleureux et la générosité des portions séduisent rapidement le quartier.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-annee">2016 — La croissance</div>
+          <div class="tl-titre">Agrandissement et recrutement</div>
+          <p class="tl-texte">Face à une clientèle en pleine expansion, Restora agrandit sa salle pour accueillir 80 couverts. Une nouvelle brigade de cuisine est formée, avec un souci constant de transmettre les valeurs fondatrices : qualité, générosité et respect du client.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-annee">2018 — La reconnaissance</div>
+          <div class="tl-titre">Premier prix régional de la gastronomie</div>
+          <p class="tl-texte">Restora reçoit son premier prix régional de la gastronomie locale, saluant l'engagement du restaurant dans la valorisation des produits du terroir. Une fierté immense pour toute l'équipe, qui redouble d'efforts et de créativité.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-annee">2020 — La résilience</div>
+          <div class="tl-titre">Adaptation et innovation</div>
+          <p class="tl-texte">Comme beaucoup d'établissements, Restora traverse une période difficile. Mais loin de se laisser décourager, l'équipe lance un service de livraison à domicile et des menus à emporter, maintenant le lien avec une clientèle fidèle et reconnaissante.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-annee">2022 — Le renouveau</div>
+          <div class="tl-titre">Rénovation et nouveau menu signature</div>
+          <p class="tl-texte">Restora se refait une beauté : nouvelle décoration chaleureuse, carte entièrement repensée avec des plats signatures exclusifs, et lancement d'un espace VIP pour événements privés. Le restaurant entre dans une nouvelle ère.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-annee">2024 — L'excellence</div>
+          <div class="tl-titre">10 ans, et toujours la même passion</div>
+          <p class="tl-texte">Pour son dixième anniversaire, Restora célèbre plus de 5 000 clients fidèles, une équipe de 25 collaborateurs dévoués et un menu riche de 80 plats. Une décennie de saveurs, de partage et de passion — et ce n'est que le début.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- NOS VALEURS -->
+    <div class="section-ap">
+      <p class="label">Ce qui nous guide</p>
+      <h3>Nos valeurs fondamentales</h3>
+
+      <div class="valeurs-grid">
+        <div class="valeur-card">
+          <div class="icone"><i class="fas fa-leaf"></i></div>
+          <h4>Fraîcheur</h4>
+          <p>Nous sélectionnons chaque jour des ingrédients frais et locaux. Aucun compromis sur la qualité des produits qui arrivent dans votre assiette.</p>
+        </div>
+        <div class="valeur-card">
+          <div class="icone"><i class="fas fa-heart"></i></div>
+          <h4>Passion</h4>
+          <p>Cuisine avec amour, service avec le sourire. Chaque plat est préparé comme si nous recevions nos propres invités à la maison.</p>
+        </div>
+        <div class="valeur-card">
+          <div class="icone"><i class="fas fa-users"></i></div>
+          <h4>Partage</h4>
+          <p>Restora est avant tout un lieu de vie, de rencontre et de convivialité. Nous croyons que les meilleurs repas se savourent en bonne compagnie.</p>
+        </div>
+        <div class="valeur-card">
+          <div class="icone"><i class="fas fa-award"></i></div>
+          <h4>Excellence</h4>
+          <p>Nous visons la perfection dans chaque détail : la cuisson, la présentation, l'accueil. L'excellence n'est pas une option, c'est une exigence quotidienne.</p>
+        </div>
+        <div class="valeur-card">
+          <div class="icone"><i class="fas fa-seedling"></i></div>
+          <h4>Authenticité</h4>
+          <p>Nos recettes puisent dans les traditions culinaires locales tout en s'ouvrant au monde. Une cuisine sincère, sans artifice ni prétention.</p>
+        </div>
+        <div class="valeur-card">
+          <div class="icone"><i class="fas fa-shield-alt"></i></div>
+          <h4>Confiance</h4>
+          <p>La confiance de nos clients est notre bien le plus précieux. Transparence sur les ingrédients, hygiène irréprochable, prix honnêtes.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- L'ÉQUIPE -->
+    <div class="section-ap">
+      <p class="label">Les visages de Restora</p>
+      <h3>Notre équipe</h3>
+
+      <div class="equipe-grid">
+        <div class="equipe-card">
+          <div class="avatar"><i class="fas fa-user-tie"></i></div>
+          <h4>Ogundare Mathieu</h4>
+          <div class="poste">Fondateur & Chef exécutif</div>
+          <p>Formé aux arts culinaires, Mathieu a consacré sa vie à la gastronomie. Sa philosophie : des saveurs vraies, des sourires sincères.</p>
+        </div>
+        <div class="equipe-card">
+          <div class="avatar"><i class="fas fa-utensils"></i></div>
+          <h4>Kra Abenan Sidonie</h4>
+          <div class="poste">Chef de cuisine</div>
+          <p>20 ans d'expérience en cuisine. Sidonie est la gardienne des recettes signatures de Restora et forme chaque nouveau cuisinier avec rigueur.</p>
+        </div>
+        <div class="equipe-card">
+          <div class="avatar"><i class="fas fa-concierge-bell"></i></div>
+          <h4>Traoré Tidiane</h4>
+          <div class="poste">Responsable de salle</div>
+          <p>Tidiane veille à ce que chaque client se sente comme chez lui. Son sourire et sa bonne humeur sont devenus la marque de Restora.</p>
+        </div>
+         <div class="equipe-card">
+          <div class="avatar"><i class="fas fa-user-tie"></i></div>
+          <h4>Kaboré Marouf</h4>
+          <div class="poste">Manager du restaurant</div>
+          <p>Formé en marketing, Marouf gère les commandes et les réservations des clients.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- VISION -->
+    <div class="section-ap">
+      <p class="label">Demain</p>
+      <h3>Notre vision pour l'avenir</h3>
+      <p>Restora ne s'arrête pas là. Nous rêvons grand : ouvrir de nouveaux établissements, développer une école culinaire pour former la prochaine génération de chefs locaux, et continuer à faire rayonner la gastronomie de notre région.</p>
+      <p>Nous croyons profondément que la cuisine est un vecteur de culture, d'identité et de fierté. Chaque repas servi chez Restora est une célébration de ce que nous sommes et de ce que nous pouvons offrir au monde.</p>
+      <p>Merci à tous nos clients, partenaires et collaborateurs qui font de Restora ce qu'il est aujourd'hui. L'aventure ne fait que commencer.</p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="image/logo restaurant.jpeg" alt="Logo" style="width:36px;height:36px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,0.9);padding:2px;vertical-align:middle;margin-right:8px;">
+        <strong>RESTORA</strong>
+      </div>
+      <p>© 2026 Restora — Tous droits réservés</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

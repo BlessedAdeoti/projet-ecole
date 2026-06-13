@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESTORA — Votre Avis</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    .form-card {
+      max-width: 620px;
+      margin: 60px auto;
+      padding: 0 24px 60px;
+    }
+
+    .form-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .form-card .sub {
+      color: #a5d6a7;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 0.9rem;
+    }
+
+    .form-inner {
+      background: #1a2e1a;
+      border-radius: 16px;
+      border: 1px solid #2e7d32;
+      padding: 36px;
+    }
+
+    .plats-commandes {
+      background: rgba(46,125,50,0.1);
+      border: 1px solid #2e7d32;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 6px;
+    }
+
+    .plats-commandes p {
+      color: #a5d6a7;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .plats-commandes p i {
+      color: #66bb6a;
+      margin-right: 6px;
+    }
+
+    .etoiles {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .etoile {
+      font-size: 1.8rem;
+      color: #444;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .etoile:hover,
+    .etoile.active {
+      color: #ffc107;
+      transform: scale(1.2);
+    }
+
+    .succes-msg {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .succes-msg i {
+      font-size: 4rem;
+      color: #66bb6a;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .succes-msg h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .succes-msg p {
+      color: #a5d6a7;
+      margin-bottom: 24px;
+    }
+
+    .succes-msg a {
+      color: #66bb6a;
+      text-decoration: none;
+      font-weight: bold;
+      border: 2px solid #66bb6a;
+      padding: 10px 28px;
+      border-radius: 30px;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .succes-msg a:hover {
+      background: #66bb6a;
+      color: #0f1b0f;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-zone">
+        <div class="logo-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <div class="header-title">
+          <h1>RESTORA</h1>
+          <span>Cuisine & Saveurs</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+    </ul>
+  </nav>
+
+  <div class="form-card">
+    <h2>Votre fiche de commande</h2>
+    <p class="sub">Complétez vos informations et partagez votre expérience</p>
+
+    <div class="form-inner">
+
+      <!-- FORMULAIRE -->
+      <div id="form-zone">
+
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Nom</label>
+          <input type="text" id="nom" placeholder="Votre nom de famille">
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-user-tag"></i> Prénom</label>
+          <input type="text" id="prenom" placeholder="Votre prénom">
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-utensils"></i> Plats commandés</label>
+          <div class="plats-commandes" id="plats-liste">
+            <p style="color:#888;">Aucune commande trouvée</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-star"></i> Note de votre expérience</label>
+          <div class="etoiles" id="etoiles">
+            <span class="etoile" data-val="1">★</span>
+            <span class="etoile" data-val="2">★</span>
+            <span class="etoile" data-val="3">★</span>
+            <span class="etoile" data-val="4">★</span>
+            <span class="etoile" data-val="5">★</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-comment"></i> Commentaires / Appréciations</label>
+          <textarea id="commentaire" placeholder="Partagez votre expérience, vos suggestions..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="soumettre()">
+          <i class="fas fa-paper-plane"></i> Envoyer ma fiche
+        </button>
+
+      </div>
+
+      <!-- MESSAGE DE SUCCÈS -->
+      <div class="succes-msg" id="succes">
+        <i class="fas fa-check-circle"></i>
+        <h3>Merci pour votre commande !</h3>
+        <p>Votre fiche a bien été enregistrée.<br>Nous vous préparons votre repas avec soin.</p>
+        <a href="index.html">Retour au menu</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="image/logo restaurant.jpeg" alt="Logo" style="width:36px;height:36px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,0.9);padding:2px;vertical-align:middle;margin-right:8px;">
+       <strong>RESTORA</strong>
+      </div>
+      <p>© 2026 Restora — Tous droits réservés</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Afficher les plats commandés
+    const panier = JSON.parse(localStorage.getItem('panier') || '[]');
+    const platsListe = document.getElementById('plats-liste');
+
+    if (panier.length > 0) {
+      platsListe.innerHTML = panier.map(p =>
+        `<p><i class="fas fa-circle"></i> ${p.nom} x${p.quantite} — ${(p.prix * p.quantite).toLocaleString()} FC</p>`
+      ).join('');
+    }
+
+    // Système d'étoiles
+    let note = 0;
+    const etoiles = document.querySelectorAll('.etoile');
+
+    etoiles.forEach(e => {
+      e.addEventListener('click', () => {
+        note = parseInt(e.dataset.val);
+        etoiles.forEach(star => {
+          star.classList.toggle('active', parseInt(star.dataset.val) <= note);
+        });
+      });
+    });
+
+    // Soumission
+    function soumettre() {
+      const nom = document.getElementById('nom').value.trim();
+      const prenom = document.getElementById('prenom').value.trim();
+
+      if (!nom || !prenom) {
+        alert('Veuillez remplir votre nom et prénom.');
+        return;
+      }
+
+      // Afficher le message de succès
+      document.getElementById('form-zone').style.display = 'none';
+      document.getElementById('succes').style.display = 'block';
+
+      // Vider le panier
+      localStorage.removeItem('panier');
+    }
+  </script>
+</body>
+</html>

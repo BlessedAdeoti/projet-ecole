@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESTORA - Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-zone">
+        <img src="image/logo restaurant.jpeg" alt="logo Restora" class="logo-img">
+        <div class="header-title">
+          <h1>RESTORA</h1>
+          <span>Cuisine & Saveurs</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="panier-btn" onclick="voirCommande()">
+          <i class="fas fa-shopping-basket"></i>
+          <span id="compteur-panier">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <ul>
+      <li><a href="#accueil"><i class="fas fa-home"></i> Accueil</a></li>
+      <li><a href="reservation.html"><i class="fas fa-calendar-check"></i> Réservation</a></li>
+      <li><a href="apropos.html"><i class="fas fa-info-circle"></i> À propos</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="hero-content">
+      <p class="hero-tag">Bienvenue chez Restora</p>
+      <h2>Une expérience culinaire<br><em>inoubliable</em></h2>
+      <p class="hero-sub">Découvrez nos plats préparés avec passion, des ingrédients frais et des recettes authentiques.</p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section">
+    <h2 class="section-title">Notre Menu</h2>
+    <p class="section-sub">Sélectionnez vos plats préférés et commandez en un clic</p>
+
+    <div class="menu-grid">
+
+      <div class="plat-card">
+        <div class="plat-img">
+          <img src="image/poulet roti.jpg" alt="Poulet rôti">
+          <span class="badge">Populaire</span>
+        </div>
+        <div class="plat-info">
+          <h3>Poulet Rôti</h3>
+          <p>Poulet fermier rôti aux herbes, pommes de terre dorées</p>
+          <div class="plat-footer">
+            <span class="prix">8 500 FC</span>
+            <button class="btn-ajouter" onclick="ajouterAuPanier(this, 'Poulet Rôti', 8500)">
+              <i class="fas fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+        <div class="quantite-zone" style="display:none;">
+          <span class="qte-label">Dans le panier : <strong class="qte">1</strong></span>
+        </div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-img">
+          <img src="image/poisson grillé.jpg" alt="Poisson grillé">
+        </div>
+        <div class="plat-info">
+          <h3>Poisson Grillé</h3>
+          <p>Tilapia frais grillé, sauce tomate maison, riz blanc</p>
+          <div class="plat-footer">
+            <span class="prix">9 000 FC</span>
+            <button class="btn-ajouter" onclick="ajouterAuPanier(this, 'Poisson Grillé', 9000)">
+              <i class="fas fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+        <div class="quantite-zone" style="display:none;">
+          <span class="qte-label">Dans le panier : <strong class="qte">1</strong></span>
+        </div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-img">
+          <img src="image/porc au four.jpg" alt="Porc au four">
+          <span class="badge nouveau">Nouveau</span>
+        </div>
+        <div class="plat-info">
+          <h3>Porc au Four</h3>
+          <p>Porc sauté et revenir avec de l'attiéké</p>
+          <div class="plat-footer">
+            <span class="prix">7 500 FC</span>
+            <button class="btn-ajouter" onclick="ajouterAuPanier(this, 'Porc au Four', 7500)">
+              <i class="fas fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+        <div class="quantite-zone" style="display:none;">
+          <span class="qte-label">Dans le panier : <strong class="qte">1</strong></span>
+        </div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-img">
+          <img src="image/kedjenou.jpg" alt="Kedjenou de Poulet">
+        </div>
+        <div class="plat-info">
+          <h3>Kedjenou de Poulet</h3>
+          <p>Poulet cuire avec accompagnement de riz</p>
+          <div class="plat-footer">
+            <span class="prix">6 500 FC</span>
+            <button class="btn-ajouter" onclick="ajouterAuPanier(this, 'Kedjenou de Poulet', 6500)">
+              <i class="fas fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+        <div class="quantite-zone" style="display:none;">
+          <span class="qte-label">Dans le panier : <strong class="qte">1</strong></span>
+        </div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-img">
+          <img src="image/tchepp.jpg" alt="TChep">
+        </div>
+        <div class="plat-info">
+          <h3>Tchep</h3>
+          <p>Riz accompagnée de poulet ou de poisson, légumes frais </p>
+          <div class="plat-footer">
+            <span class="prix">4 500 FC</span>
+            <button class="btn-ajouter" onclick="ajouterAuPanier(this, 'Tchep', 4500)">
+              <i class="fas fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+        <div class="quantite-zone" style="display:none;">
+          <span class="qte-label">Dans le panier : <strong class="qte">1</strong></span>
+        </div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-img">
+          <img src="image/pizza.jpg" alt="Pizza">
+          <span class="badge">Populaire</span>
+        </div>
+        <div class="plat-info">
+          <h3>Pizza Maison</h3>
+          <p>Pizza au feu de bois, mozzarella, jambon, champignons</p>
+          <div class="plat-footer">
+            <span class="prix">10 000 FC</span>
+            <button class="btn-ajouter" onclick="ajouterAuPanier(this, 'Pizza Maison', 10000)">
+              <i class="fas fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+        <div class="quantite-zone" style="display:none;">
+          <span class="qte-label">Dans le panier : <strong class="qte">1</strong></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOUTON COMMANDER -->
+    <div class="commander-zone">
+      <button class="btn-commander" id="btn-commander" onclick="voirCommande()" disabled>
+        <i class="fas fa-shopping-basket"></i>
+        Commander (<span id="nb-plats">0</span> plat(s))
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="image/logo restaurant.jpeg" alt="Logo" style="width:36px;height:36px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,0.9);padding:2px;vertical-align:middle;margin-right:8px;">
+       <strong>RESTORA</strong>
+      </div>
+      <p>© 2026 Restora — Tous droits réservés</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
